@@ -1,0 +1,54 @@
+{
+  "name": "@clowk/1billion-web",
+  "version": "0.0.0",
+  "description": "Push notifications in the browser with 1billion: permission, device token and service worker",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clowk-in/1billion-web.git"
+  },
+  "homepage": "https://github.com/clowk-in/1billion-web#readme",
+  "bugs": {
+    "url": "https://github.com/clowk-in/1billion-web/issues"
+  },
+  "keywords": [
+    "push",
+    "push-notifications",
+    "web-push",
+    "service-worker",
+    "1billion"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./1billion-sw.js": "./dist/1billion-sw.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
+    "lint": "eslint .",
+    "test": "pnpm build && node --test test/*.test.ts",
+    "test:browser": "pnpm build && node test/browser.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react": "^7.37.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0"
+  },
+  "packageManager": "pnpm@10.20.0"
+}

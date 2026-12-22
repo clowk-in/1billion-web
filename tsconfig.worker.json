@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "WebWorker"],
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "moduleDetection": "auto",
+    "declaration": false,
+    "rootDir": "src/worker"
+  },
+  "files": ["src/worker/1billion-sw.ts"]
+}
