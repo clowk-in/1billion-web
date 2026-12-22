@@ -1,6 +1,6 @@
 {
   "name": "@clowk/1billion-web",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Push notifications in the browser with 1billion: permission, device token and service worker",
   "license": "MIT",
   "repository": {
