@@ -145,7 +145,7 @@ awk -v ver="$next" -v last="$last" -v today="$today" '
   }
   /^\[Unreleased\]: / && !done_link {
     base = $2
-    sub(/\/compare\/.*/, "", base)
+    sub(/\/(compare|commits)\/.*/, "", base)
     print "[Unreleased]: " base "/compare/v" ver "...HEAD"
 
     if (last == "v0.0.0") {
