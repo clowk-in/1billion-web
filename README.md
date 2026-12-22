@@ -48,6 +48,23 @@ importScripts('/1billion-sw.js')
 
 The site needs HTTPS. `http://localhost` works too.
 
+## Ask for the permission
+
+`register()` asks by itself, so most sites need nothing more. To show a screen of your own first, look at the answer and
+ask when you want:
+
+```ts
+import { permission, requestPermission } from '@clowk/1billion-web'
+
+if (permission() === 'prompt') {
+  // Nobody asked yet. Say why a push is useful, then ask in a click of the person:
+  button.addEventListener('click', () => requestPermission()) // granted or denied
+}
+```
+
+With `denied`, only the settings of the browser change it. `requestPermission()` only asks: to get the token, call
+`register()`.
+
 ## Register the browser
 
 Make the key in the console: your app, card **Push**, **Web**. Then, in a click of the person:
